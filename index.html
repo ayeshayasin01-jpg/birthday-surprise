@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Birthday Wishes</title>
+<style>
+  :root{--bg-top:#000000;--bg-bottom:#8b0000;--card-bg:rgba(255,255,255,0.12);--btn-bg:rgba(255,255,255,0.22)}
+  *{box-sizing:border-box}
+  body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;font-family:Poppins,system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(to bottom,var(--bg-top),var(--bg-bottom));color:#fff;overflow:hidden}
+  /* Intro / slides wrapper */
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .hidden{display:none}
+  .card{width:86%;max-width:560px;padding:28px;border-radius:16px;background:var(--card-bg);box-shadow:0 8px 30px rgba(0,0,0,.45);backdrop-filter:blur(8px);text-align:center;font-size:20px;line-height:1.5}
+  @keyframes cardIn{from{opacity:0;transform:translateX(40px) scale(.98)}to{opacity:1;transform:translateX(0) scale(1)}}
+  .card.animated{animation:cardIn .5s ease both}
+  .continue-btn{position:absolute;bottom:20px;right:20px;padding:12px 22px;border-radius:10px;border:0;background:var(--btn-bg);color:#fff;cursor:pointer;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .continue-btn:active{transform:translateY(2px) scale(.995)}
+  /* Hearts */
+  .hearts{pointer-events:none;position:fixed;inset:0;overflow:hidden}
+  .heart{position:absolute;transform:rotate(45deg);opacity:.95;filter:drop-shadow(0 6px 16px rgba(139,0,0,.45))}
+  @keyframes moveUp{0%{transform:translateY(0) rotate(45deg) scale(1);opacity:1}100%{transform:translateY(-120vh) rotate(45deg) scale(1.2);opacity:0}}
+  @keyframes moveDown{0%{transform:translateY(0) rotate(45deg) scale(1);opacity:1}100%{transform:translateY(120vh) rotate(45deg) scale(1.2);opacity:0}}
+  /* responsive tweaks */
+  @media (max-width:440px){.card{font-size:18px;padding:20px}.continue-btn{padding:10px 16px;right:12px;bottom:12px}}
+  /* simple fade for letter */
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro" class="slide">
+  <div style="text-align:center">
+    <h2 style="color:#ff4444;margin:0 0 12px;font-size:26px">Surprise is waiting for you ✨</h2>
+    <button id="openSurprise" style="padding:10px 20px;border-radius:12px;background:#ff2222;color:#fff;border:none;font-size:18px;cursor:pointer">Open Surprise</button>
+  </div>
+</div>
+
+<!-- WISHES CONTAINER (added to fix null reference) -->
+<div id="wishContainer" class="slide hidden">
+  <div class="hearts" id="hearts"></div>
+  <div id="wishBox" class="card">Open Wishes</div>
+  <button id="continueBtn" class="continue-btn">Swipe ➜</button>
+</div>
+
+<!-- AFTER FINAL: Open Letter button -->
+<div id="afterFinal" class="slide hidden" style="pointer-events:auto">
+  <div style="text-align:center">
+    <button id="openLetterBtn" style="padding:10px 20px;border-radius:12px;background:#ff2222;color:#fff;border:none;font-size:18px;cursor:pointer">Open Letter</button>
+  </div>
+</div>
+
+<!-- LETTER SLIDE -->
+<div id="letterSlide" class="slide hidden" style="padding:20px">
+  <div class="card animated" style="animation:fadeIn 1s">
+    <p style="margin:0;line-height:1.6;font-size:18px">Meri muhabbat k naam!! ❤️<br><br>
+Meri khwahish hai ke main tumhari zindagi mein woh insaan banoon<br>
+jis se tumhein har khushi baantne ka dil chahe...<br>
+Aur jis se tum apna har dukh, pareshani bejhijhak keh sako.<br><br>
+Tumhein yaqeen ho ke meri duaaon mein tumhara naam hamesha shamil rehta hai...<br>
+Aur tumhein yaqeen ho ke is duniya mein koi aisa bhi hai<br>
+jiski saansen tumhare hone se hi chalti hain.<br><br>
+Agar duniya kabhi mera saath chhor bhi de,<br>
+to main phir bhi tumhara haath nahi chhorungi...<br><br>
+Tum duniya ke saamne mazboot raho,<br>
+lekin mere kandhay par apne aansoo baha kar<br>
+har dukh aur har gham bhool jao...<br><br>
+Aur tumhein yaqeen ho...<br>
+ye meri awaaz zindagi bhar tumhara sukoon ban sakti hai ❤️<br><br>
+<strong>'Main sirf itna chahti hoon....!!'</strong> ✨</p>
+  </div>
+</div>
+
+<script>
+// -- Wishes array (already provided) --
+const wishes = [
+    "HAPPY BIRTHDAY GHULAM FAREED👀....aj wo din h jo sb s khas h ...tm ho to sb mukammal h ....tm sirf aik shkhs nh ho ..tm wo adat ho jo choot'ti nh ...wo dua ho jo dill roz krta h Allah tumhein hamesha muskurata rakhy.... Happy birthday meri sab s khoobsurat wajah-e-sukoon❤️",
+    "Aj tumhary naam wo saari dua'an jo lafzon m nahi asktin❤️",
+    "Tumhari aik muskurahat meri thakn utaar deti h .....tum bht qeemti ho mery liye🩷",
+    "Tum mery pass ho phr bhi tmhari zarurat hr wqt mehsoos hoti ....shayd isy hi muhabbat kehty hain.....tmhein tmhara hr khwab naseeb ho🩵",
+    "Aj tumhara birthday hy ....or m yahan hun, tum wahan ho, darmiyan bas faasly hain. magar mera dill tumhary pas wesy hi hy jesy pehly tha....Salgirah mubarak meri jaan❤️. mein tumhein cake k sath wish nh krskti ...hath pakar kr muskura nahi skti ...magar tmhari khushi k liye choti si koshish ki hy bs....Hamesha khush rho 😇"
+];
+
+// DOM refs
+const intro = document.getElementById('intro');
+const wishContainer = document.getElementById('wishContainer');
+const wishBox = document.getElementById('wishBox');
+const continueBtn = document.getElementById('continueBtn');
+const afterFinal = document.getElementById('afterFinal');
+const letterSlide = document.getElementById('letterSlide');
+const openSurprise = document.getElementById('openSurprise');
+const openLetterBtn = document.getElementById('openLetterBtn');
+
+let index = 0;
+
+function showWishAt(i){
+  wishBox.classList.remove('animated');
+  // retrigger animation
+  void wishBox.offsetWidth;
+  wishBox.classList.add('animated');
+  wishBox.innerText = wishes[i] || '';
+}
+
+function startWishes(){
+  intro.classList.add('hidden');
+  wishContainer.classList.remove('hidden');
+  // show first wish immediately
+  index = 0;
+  showWishAt(index);
+}
+
+function nextWish(){
+  // if currently at last index, show Happy Birthday text then go to afterFinal
+  if(index === wishes.length - 1){
+    wishBox.innerHTML = wishes[index] + "\n\n" + "<span style='font-size:28px;color:#ff4444;font-weight:700;display:block;margin-top:12px'>Happy Birthday ❤️</span>";
+    // move to afterFinal after short delay
+    setTimeout(()=>{
+      wishContainer.classList.add('hidden');
+      afterFinal.classList.remove('hidden');
+    }, 1400);
+    // prepare index for next cycle if user wants to restart
+    index = 0;
+    return;
+  }
+
+  // otherwise advance to next wish
+  index = Math.min(index + 1, wishes.length - 1);
+  showWishAt(index);
+}
+
+function openLetter(){
+  afterFinal.classList.add('hidden');
+  letterSlide.classList.remove('hidden');
+}
+
+// event handlers
+openSurprise.addEventListener('click', startWishes);
+continueBtn.addEventListener('click', nextWish);
+openLetterBtn.addEventListener('click', openLetter);
+window.addEventListener('keydown', (e)=>{ if(e.key === 'ArrowRight' || e.key === 'ArrowDown') nextWish(); });
+
+// Hearts generator (up/down red hearts)
+const heartsContainer = document.getElementById('hearts');
+function spawnHeart(){
+  const el = document.createElement('div');
+  el.className = 'heart';
+  el.innerHTML = '&#10084;';
+  const size = Math.floor(14 + Math.random()*26);
+  el.style.fontSize = size + 'px';
+  el.style.left = Math.random()*100 + 'vw';
+  el.style.color = '#ff2b2b';
+  const dir = Math.random() > 0.5 ? 'up' : 'down';
+  const duration = 3500 + Math.random()*2500;
+  if(dir === 'up'){
+    el.style.bottom = '-6vh';
+    el.style.animation = `moveUp ${duration}ms linear forwards`;
+  } else {
+    el.style.top = '-6vh';
+    el.style.animation = `moveDown ${duration}ms linear forwards`;
+  }
+  heartsContainer.appendChild(el);
+  setTimeout(()=>el.remove(), duration + 200);
+}
+const heartInterval = setInterval(spawnHeart, 280);
+
+// Soft autoplay music (may require interaction on some browsers)
+(function addAudio(){
+  const audio = document.createElement('audio');
+  audio.style.display = 'none';
+  audio.loop = true;
+  const src = document.createElement('source');
+  src.src = 'https://files.catbox.moe/7o5j4i.mp3';
+  src.type = 'audio/mpeg';
+  audio.appendChild(src);
+  document.body.appendChild(audio);
+  // try to play (may be blocked until user interacts)
+  audio.play().catch(()=>{});
+})();
+
+// initial label
+wishBox.innerText = 'Open Wishes';
+</script>
+</body>
+</html>
